@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bytebeat Synth Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Bytebeat Synth Studio</h1>
+      <p>Generate algorithmic sound from tiny math expressions and inspect the waveform in real time.</p>
+    </header>
+
+    <section class="layout">
+      <div class="synth-card">
+        <label for="formulaInput">Bytebeat Formula (use variable <code>t</code>)</label>
+        <textarea id="formulaInput" spellcheck="false"></textarea>
+
+        <div class="controls">
+          <button id="playBtn">Play</button>
+          <button id="stopBtn">Stop</button>
+          <button id="evalBtn">Apply Formula</button>
+          <button id="randomBtn">Random Preset</button>
+        </div>
+
+        <div class="presets" id="presetButtons"></div>
+
+        <canvas id="scopeCanvas" width="920" height="260"></canvas>
+      </div>
+
+      <aside class="panel">
+        <h2>Audio Settings</h2>
+        <label>Sample Rate <strong id="rateValue">8000</strong>
+          <input id="rateRange" type="range" min="4000" max="16000" step="500" value="8000">
+        </label>
+        <label>Volume <strong id="volValue">0.18</strong>
+          <input id="volRange" type="range" min="0.01" max="0.5" step="0.01" value="0.18">
+        </label>
+
+        <h2>Runtime</h2>
+        <div class="stats">
+          <article><span>Status</span><strong id="statusStat">idle</strong></article>
+          <article><span>Samples</span><strong id="sampleStat">0</strong></article>
+          <article><span>Min</span><strong id="minStat">0</strong></article>
+          <article><span>Max</span><strong id="maxStat">0</strong></article>
+        </div>
+
+        <h2>Info</h2>
+        <ul>
+          <li>Output is computed per-sample from integer time index <code>t</code>.</li>
+          <li>Expression result is byte-masked to 0..255 then centered to audio range.</li>
+          <li>Use bitwise operators for classic chip-style textures.</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
